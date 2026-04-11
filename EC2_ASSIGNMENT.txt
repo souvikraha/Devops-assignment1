@@ -1,0 +1,24 @@
+ubuntu@ip-172-31-4-24:~$ ./baBS.SH
+Hello world
+prashant and Souvik
+Enter your name:
+souvik
+Hello, souvik
+Enter your age:
+37
+Access granted
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4
+Iteration 5
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4
+Iteration 5
+Enter a fruit:
+Apple
+This is a red fruit.
+ubuntu@ip-172-31-4-24:~$ ls
+

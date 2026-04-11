@@ -1,0 +1,159 @@
+ubuntu@ip-172-31-4-24:~$ sudo apt update -y
+Hit:1 http://ap-south-2.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://ap-south-2.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Hit:3 http://ap-south-2.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:4 http://ap-south-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1881 kB]
+Get:5 http://ap-south-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1665 kB]
+Hit:6 http://security.ubuntu.com/ubuntu noble-security InRelease
+Fetched 3672 kB in 1s (4018 kB/s)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+20 packages can be upgraded. Run 'apt list --upgradable' to see them.
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ sudo apt install git -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+git is already the newest version (1:2.43.0-1ubuntu7.3).
+git set to manually installed.
+0 upgraded, 0 newly installed, 0 to remove and 20 not upgraded.
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ ssh-keygen -t ed25519 -C "souvik.raha1@gmail.com"
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/home/ubuntu/.ssh/id_ed25519):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/ubuntu/.ssh/id_ed25519
+Your public key has been saved in /home/ubuntu/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:/3HMNKg5EUemH/GOnyzGMTiJz3Fx7e3S2Fps/kn/oJE souvik.raha1@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|            +    |
+|           + o . |
+|          o + o .|
+|         . * B ..|
+|        S * B + o|
+|         + O X O |
+|          B E @.B|
+|           + *.Bo|
+|            o ..B|
++----[SHA256]-----+
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKsVHWpdivulFm9rzj9bEDHdDJNVbGgYBgRL/4XPLufQ souvik.raha1@gmail.com
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ ssh -T git@github.com
+The authenticity of host 'github.com (20.207.73.82)' can't be established.
+ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+Hi souvikraha! You've successfully authenticated, but GitHub does not provide shell access.
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ git clone
+fatal: You must specify a repository to clone.
+
+usage: git clone [<options>] [--] <repo> [<dir>]
+
+    -v, --[no-]verbose    be more verbose
+    -q, --[no-]quiet      be more quiet
+    --[no-]progress       force progress reporting
+    --[no-]reject-shallow don't clone shallow repository
+    -n, --no-checkout     don't create a checkout
+    --checkout            opposite of --no-checkout
+    --[no-]bare           create a bare repository
+    --[no-]mirror         create a mirror repository (implies bare)
+    -l, --[no-]local      to clone from a local repository
+    --no-hardlinks        don't use local hardlinks, always copy
+    --hardlinks           opposite of --no-hardlinks
+    -s, --[no-]shared     setup as shared repository
+    --[no-]recurse-submodules[=<pathspec>]
+                          initialize submodules in the clone
+    --[no-]recursive ...  alias of --recurse-submodules
+    -j, --[no-]jobs <n>   number of submodules cloned in parallel
+    --[no-]template <template-directory>
+                          directory from which templates will be used
+    --[no-]reference <repo>
+                          reference repository
+    --[no-]reference-if-able <repo>
+                          reference repository
+    --[no-]dissociate     use --reference only while cloning
+    -o, --[no-]origin <name>
+                          use <name> instead of 'origin' to track upstream
+    -b, --[no-]branch <branch>
+                          checkout <branch> instead of the remote's HEAD
+    -u, --[no-]upload-pack <path>
+                          path to git-upload-pack on the remote
+    --[no-]depth <depth>  create a shallow clone of that depth
+    --[no-]shallow-since <time>
+                          create a shallow clone since a specific time
+    --[no-]shallow-exclude <revision>
+                          deepen history of shallow clone, excluding rev
+    --[no-]single-branch  clone only one branch, HEAD or --branch
+    --no-tags             don't clone any tags, and make later fetches not to follow them
+    --tags                opposite of --no-tags
+    --[no-]shallow-submodules
+                          any cloned submodules will be shallow
+    --[no-]separate-git-dir <gitdir>
+                          separate git dir from working tree
+    -c, --[no-]config <key=value>
+                          set config inside the new repository
+    --[no-]server-option <server-specific>
+                          option to transmit
+    -4, --ipv4            use IPv4 addresses only
+    -6, --ipv6            use IPv6 addresses only
+    --[no-]filter <args>  object filtering
+    --[no-]also-filter-submodules
+                          apply partial clone filters to submodules
+    --[no-]remote-submodules
+                          any cloned submodules will use their remote-tracking branch
+    --[no-]sparse         initialize sparse-checkout file to include only files at root
+    --[no-]bundle-uri <uri>
+                          a URI for downloading bundles before fetching from origin remote
+
+ubuntu@ip-172-31-4-24:~$ #git clone git@github.com:souvikraha/Devops-assignment1.git
+ubuntu@ip-172-31-4-24:~$ git clone git@github.com:souvikraha/Devops-assignment1.git
+Cloning into 'Devops-assignment1'...
+remote: Enumerating objects: 7, done.
+remote: Counting objects: 100% (7/7), done.
+remote: Compressing objects: 100% (7/7), done.
+Receiving objects: 100% (7/7), done.
+Resolving deltas: 100% (1/1), done.
+remote: Total 7 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ ls
+Devops-assignment1  baBS.SH
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ cd Devops-assignment1/
+ubuntu@ip-172-31-4-24:~/Devops-assignment1$ ls -lrth
+total 4.0K
+-rw-rw-r-- 1 ubuntu ubuntu 74 Apr 11 10:05 README.md
+ubuntu@ip-172-31-4-24:~/Devops-assignment1$
+ubuntu@ip-172-31-4-24:~/Devops-assignment1$
+ubuntu@ip-172-31-4-24:~/Devops-assignment1$ cd ..
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ ls
+Devops-assignment1  baBS.SH
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ ./baBS.SH > EC2_ASSIGNMENT.txt
+^C
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$
+ubuntu@ip-172-31-4-24:~$ ls -lrth
+total 12K
+-rwxrwxrwx 1 ubuntu ubuntu  696 Apr 11 07:22 baBS.SH
+drwxrwxr-x 3 ubuntu ubuntu 4.0K Apr 11 10:05 Devops-assignment1
+-rw-rw-r-- 1 ubuntu ubuntu   49 Apr 11 10:06 EC2_ASSIGNMENT.txt
+ubuntu@ip-172-31-4-24:~$ cat EC2_ASSIGNMENT.txt
+
